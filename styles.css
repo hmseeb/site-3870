@@ -36,6 +36,7 @@ html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:8
 
 body{
   margin:0;
+  overflow-x:hidden;
   background:var(--surface);
   color:var(--ink);
   font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -122,15 +123,35 @@ a{color:inherit}
 .hero{padding-top:clamp(1.1rem,2.6vw,2.1rem); padding-bottom:clamp(2rem,5vw,3.5rem)}
 .hero-panel{
   background:linear-gradient(168deg,#efece7 0%,#e6e1d9 60%,#e2ddd3 100%);
-  border-radius:clamp(22px,3vw,30px);
+  border-radius:24px;
   padding:clamp(1.45rem,3.6vw,3rem) clamp(1.3rem,4vw,3.2rem) clamp(1.6rem,3.6vw,2.9rem);
-  box-shadow:var(--shadow-soft);
-  max-width:880px;
+  box-shadow:0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -8px rgb(0 0 0 / .12);
+  max-width:1114px;
+  margin-inline:auto;
 }
-.hero h1{margin-bottom:.45em}
+.hero h1{
+  margin-bottom:0;
+  font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1.04;
+  letter-spacing:-.025em;
+  max-width:17ch;
+  text-wrap:balance;
+}
+.hero-panel-lead{margin-bottom:1.5rem}
 .hero-sub{
   font-size:clamp(1.03rem,1.55vw,1.22rem); color:var(--ink-soft);
   max-width:48ch; margin-bottom:1.7rem;
+}
+@media (min-width:860px){
+  .hero-panel-lead{margin-bottom:0}
+  .hero-panel{
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    gap:48px;
+    align-items:center;
+  }
+  .hero-panel-aside{display:flex; flex-direction:column; justify-content:center}
+  .hero-actions{flex-direction:column; align-items:flex-start}
 }
 .hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem}
 .hero-note{font-size:.95rem; color:var(--muted); font-weight:600; max-width:30ch}
@@ -153,6 +174,7 @@ a{color:inherit}
 }
 .chip-strong{background:var(--ink); color:#fff}
 .chips-float{
+  display:flex; flex-wrap:wrap; gap:8px;
   position:absolute; left:clamp(.9rem,2.4vw,1.8rem); bottom:clamp(.9rem,2.4vw,1.8rem);
   right:clamp(.9rem,2.4vw,1.8rem);
 }
@@ -413,9 +435,16 @@ button[disabled]:hover{transform:none; background:var(--action)}
   .wordmark-text small{display:none}
   .wordmark-text strong{font-size:.98rem; white-space:nowrap}
   .wordmark-mark{width:38px; height:38px; border-radius:11px; font-size:.95rem}
-  .header-cta{font-size:.86rem; padding:.68rem 1rem}
+  .header-inner{padding-inline:16px}
+  .header-cta{font-size:.875rem; padding:.7rem 1.05rem; white-space:nowrap; border-radius:999px}
   .eyebrow{font-size:.7rem; letter-spacing:.1em}
-  .chips-float{position:static; margin-top:.8rem}
+  .hero h1{font-size:clamp(2.1rem,8.5vw,2.75rem)}
+  .chips-float{
+    left:0; right:0; bottom:0;
+    padding:12px;
+    background:linear-gradient(to top, rgb(0 0 0 / .35), transparent);
+    border-radius:0 0 var(--radius-photo) var(--radius-photo);
+  }
   .chips-float .chip{font-size:.8rem; padding:.5rem .9rem}
   .hero-media img{aspect-ratio:4/3}
   .hero-actions .btn{width:100%}
