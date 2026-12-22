@@ -137,7 +137,7 @@ a{color:inherit}
 }
 .hero h1{
   margin-bottom:0;
-  font-size:clamp(2.2rem,3.75vw,3rem);
+  font-size:clamp(2.2rem,4.2vw,3.55rem);
   line-height:1.04;
   letter-spacing:-.025em;
   max-width:17ch;
@@ -224,19 +224,19 @@ a{color:inherit}
 .service-body{padding:clamp(.4rem,1.6vw,1.4rem) clamp(.4rem,1.6vw,1.2rem)}
 .service-index{
   font-family:"Poppins",sans-serif; font-weight:800; font-size:.95rem;
-  color:var(--action); letter-spacing:.12em; margin:0 0 .6rem;
+  color:rgb(34 51 59 / .55); letter-spacing:.12em; margin:0 0 .6rem;
 }
 .ticks{list-style:none; padding:0; margin:1.1rem 0}
 .ticks li{position:relative; padding-left:1.6rem; margin-bottom:.55rem; color:var(--ink-soft)}
 .ticks li::before{
   content:""; position:absolute; left:0; top:.68em;
-  width:6px; height:6px; border-radius:999px; background:var(--action);
+  width:6px; height:6px; border-radius:999px; background:rgb(34 51 59 / .35);
 }
 .service-body h3{max-width:22ch; text-wrap:balance}
 .service-ask{
-  margin-top:1.2rem; background:#f1ece6;
+  margin-top:1.2rem; background:rgb(34 51 59 / .04);
   border-radius:16px; padding:20px 22px;
-  border-left:3px solid #c8102e;
+  border-left:none;
   font-size:.98rem; color:var(--ink-soft);
 }
 .service-ask strong{color:var(--ink)}
@@ -263,14 +263,16 @@ a{color:inherit}
 .cta-strip-inner{
   max-width:1114px; margin:0 auto;
   border-radius:24px;
-  padding:clamp(1.6rem,4vw,48px) clamp(1.3rem,4.5vw,56px);
+  padding:clamp(1.6rem,4vw,44px) clamp(1.3rem,4.5vw,48px);
   background:#e9e5df;
   box-shadow:0 12px 32px -8px rgb(0 0 0 / .10);
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:1.4rem clamp(1.4rem,3vw,2.5rem);
 }
 .cta-strip h2{font-size:clamp(1.5rem,2.9vw,2.1rem); margin-bottom:.3rem}
-.cta-strip p{color:var(--muted); max-width:52ch}
+.cta-strip p{color:var(--muted); max-width:46ch}
+.cta-strip .btn{padding:16px 32px; border-radius:999px; transition:transform .18s ease, background-color .18s ease, box-shadow .18s ease}
+.cta-strip .btn:hover{transform:translateY(-1px)}
 
 /* ---------- options ---------- */
 .option-grid{display:grid; gap:clamp(.9rem,1.8vw,1.3rem); grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
@@ -465,12 +467,13 @@ button[disabled]:hover{transform:none; background:var(--action)}
   .eyebrow{font-size:.7rem; letter-spacing:.1em}
   .hero h1{font-size:clamp(1.65rem,7vw,2.05rem)}
   .chips-float{
-    left:0; right:0; bottom:0;
-    padding:12px;
-    background:linear-gradient(to top, rgb(0 0 0 / .35), transparent);
-    border-radius:0 0 var(--radius-photo) var(--radius-photo);
+    left:16px; right:16px; bottom:20px;
+    gap:8px; flex-wrap:wrap;
   }
-  .chips-float .chip{font-size:.75rem; padding:.42rem .8rem; letter-spacing:-.015em}
+  .chips-float .chip{
+    font-size:.78rem; padding:10px 16px; letter-spacing:-.015em;
+    border-radius:999px; box-shadow:0 6px 20px -6px rgb(0 0 0 / .3);
+  }
   .hero-media img{aspect-ratio:4/3}
   .hero-actions .btn{width:100%}
   .cta-strip-inner .btn{width:100%}
