@@ -7,7 +7,7 @@
   /* palette */
   --ink:#1b1a18;
   --ink-soft:#3a3733;
-  --muted:#6d675e;
+  --muted:#5a554d;
   --surface:#f5f3f0;
   --surface-2:#eae5de;
   --surface-3:#ded8cf;
@@ -224,7 +224,7 @@ a{color:inherit}
 .service-body{padding:clamp(.4rem,1.6vw,1.4rem) clamp(.4rem,1.6vw,1.2rem)}
 .service-index{
   font-family:"Poppins",sans-serif; font-weight:800; font-size:.95rem;
-  color:rgb(34 51 59 / .55); letter-spacing:.12em; margin:0 0 .6rem;
+  color:rgb(34 51 59 / .75); letter-spacing:.12em; margin:0 0 .6rem;
 }
 .ticks{list-style:none; padding:0; margin:1.1rem 0}
 .ticks li{position:relative; padding-left:1.6rem; margin-bottom:.55rem; color:var(--ink-soft)}
@@ -408,7 +408,7 @@ a{color:inherit}
   transition:border-color .18s ease, background-color .18s ease;
 }
 .field textarea{min-height:136px; resize:vertical; line-height:1.55}
-.field input::placeholder,.field textarea::placeholder{color:#6d675e}
+.field input::placeholder,.field textarea::placeholder{color:#5a554d}
 .field input:focus,.field textarea:focus{background:#fff; border-color:var(--action); outline:none}
 .field input:focus-visible,.field textarea:focus-visible{outline:3px solid rgba(193,39,45,.3); outline-offset:1px}
 .field-row{display:grid; gap:1rem}
