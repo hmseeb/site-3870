@@ -131,7 +131,7 @@ a{color:inherit}
 }
 .hero h1{
   margin-bottom:0;
-  font-size:clamp(2.5rem,5vw,4rem);
+  font-size:clamp(2.2rem,3.75vw,3rem);
   line-height:1.04;
   letter-spacing:-.025em;
   max-width:17ch;
@@ -221,12 +221,14 @@ a{color:inherit}
 .ticks{list-style:none; padding:0; margin:1.1rem 0}
 .ticks li{position:relative; padding-left:1.6rem; margin-bottom:.55rem; color:var(--ink-soft)}
 .ticks li::before{
-  content:""; position:absolute; left:0; top:.62em;
-  width:.6rem; height:.6rem; border-radius:2px; background:var(--action);
+  content:""; position:absolute; left:0; top:.68em;
+  width:6px; height:6px; border-radius:999px; background:var(--action);
 }
+.service-body h3{max-width:22ch; text-wrap:balance}
 .service-ask{
-  margin-top:1.2rem; background:var(--action-soft);
-  border-radius:var(--radius-field); padding:1rem 1.15rem;
+  margin-top:1.2rem; background:#f1ece6;
+  border-radius:16px; padding:20px 22px;
+  border-left:3px solid #c8102e;
   font-size:.98rem; color:var(--ink-soft);
 }
 .service-ask strong{color:var(--ink)}
@@ -240,10 +242,21 @@ a{color:inherit}
 }
 
 /* ---------- cta strip ---------- */
-.cta-strip{background:var(--surface-2); padding-block:clamp(2.2rem,4.5vw,3.2rem)}
+.cta-strip{
+  background:none;
+  padding-block:0;
+  padding-inline:var(--pad);
+  /* the sections either side already carry ~80-96px of padding */
+  margin-block:0;
+}
 .cta-strip-inner{
+  max-width:1114px; margin:0 auto;
+  border-radius:24px;
+  padding:clamp(1.6rem,4vw,48px) clamp(1.3rem,4.5vw,56px);
+  background:#e9e5df;
+  box-shadow:0 12px 32px -8px rgb(0 0 0 / .10);
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:1.4rem;
+  gap:1.4rem clamp(1.4rem,3vw,2.5rem);
 }
 .cta-strip h2{font-size:clamp(1.5rem,2.9vw,2.1rem); margin-bottom:.3rem}
 .cta-strip p{color:var(--muted); max-width:52ch}
@@ -433,22 +446,31 @@ button[disabled]:hover{transform:none; background:var(--action)}
 /* ---------- small screens ---------- */
 @media (max-width:640px){
   .wordmark-text small{display:none}
-  .wordmark-text strong{font-size:.98rem; white-space:nowrap}
-  .wordmark-mark{width:38px; height:38px; border-radius:11px; font-size:.95rem}
-  .header-inner{padding-inline:16px}
+  .wordmark-text strong{font-size:.92rem; white-space:nowrap}
+  .wordmark-mark{width:34px; height:34px; border-radius:10px; font-size:.86rem}
+  .wordmark{gap:.5rem}
+  .header-inner{padding-inline:16px; gap:.55rem}
   .header-cta{font-size:.875rem; padding:.7rem 1.05rem; white-space:nowrap; border-radius:999px}
   .eyebrow{font-size:.7rem; letter-spacing:.1em}
-  .hero h1{font-size:clamp(2.1rem,8.5vw,2.75rem)}
+  .hero h1{font-size:clamp(1.65rem,7vw,2.05rem)}
   .chips-float{
     left:0; right:0; bottom:0;
     padding:12px;
     background:linear-gradient(to top, rgb(0 0 0 / .35), transparent);
     border-radius:0 0 var(--radius-photo) var(--radius-photo);
   }
-  .chips-float .chip{font-size:.8rem; padding:.5rem .9rem}
+  .chips-float .chip{font-size:.75rem; padding:.42rem .8rem; letter-spacing:-.015em}
   .hero-media img{aspect-ratio:4/3}
   .hero-actions .btn{width:100%}
   .cta-strip-inner .btn{width:100%}
+}
+
+/* very narrow phones: keep the header pill fully inside the viewport */
+@media (max-width:400px){
+  .wordmark{min-width:0}
+  .wordmark-text{min-width:0}
+  .wordmark-text strong{white-space:normal; font-size:.86rem; line-height:1.12}
+  .wordmark-mark{width:32px; height:32px; font-size:.8rem; border-radius:9px; flex:0 0 auto}
 }
 
 @media (prefers-reduced-motion:reduce){
